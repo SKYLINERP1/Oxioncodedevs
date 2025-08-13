@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>OxionCode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d12;--card:#0f131b;--text:#e5e7eb;--muted:#94a3b8;--line:#1f2937;--accent:#7c3aed;--accent2:#06b6d4;--ok:#22c55e;--danger:#ef4444;--glass:rgba(255,255,255,.06);--radius:18px;--shadow:0 18px 60px rgba(0,0,0,.35);--blur:14px;--ring:0 0 0 10px color-mix(in oklab,var(--accent) 12%,transparent)}
+[data-theme="light"]{--bg:#f7f8fb;--card:#ffffff;--text:#0f172a;--muted:#6b7280;--line:#e5e7eb;--accent:#4f46e5;--accent2:#06b6d4;--ok:#16a34a;--danger:#dc2626;--glass:rgba(0,0,0,.04);--shadow:0 18px 46px rgba(2,6,23,.10)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,Arial,ui-sans-serif;background:radial-gradient(1200px 700px at 20% -10%, color-mix(in oklab,var(--accent) 18%,transparent), transparent 60%), radial-gradient(1000px 600px at 120% 20%, color-mix(in oklab,var(--accent2) 18%,transparent), transparent 60%),var(--bg);color:var(--text);overflow-x:hidden;transition:background .45s ease,color .45s ease}
+a{text-decoration:none}
+.hidden{opacity:0;pointer-events:none}
+header{position:fixed;inset:0 auto auto 0;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 22px;z-index:60;backdrop-filter:blur(var(--blur));background:color-mix(in oklab,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;color:inherit}
+.brand svg{height:36px}
+.nav{display:flex;gap:8px;align-items:center}
+.nav a{color:var(--muted);padding:8px 12px;border-radius:12px;font-weight:800}
+.nav a:hover,.nav a.active{background:color-mix(in oklab,var(--accent) 12%,transparent);color:var(--text)}
+.theme{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;padding:10px 14px;font-weight:900;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 14px 36px rgba(124,58,237,.28);cursor:pointer}
+.theme:active{transform:translateY(1px)}
+main{padding-top:92px}
+.hero{position:relative;min-height:78vh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero .inner{max-width:980px;padding:40px 24px;transform:translateY(16px);opacity:0;animation:fadeUp .9s .3s forwards}
+.title{font-size:56px;line-height:1.02;letter-spacing:-.6px;font-weight:900;margin:4px auto}
+.subtitle{color:var(--muted);font-size:18px;margin-top:10px}
+.kicker{display:inline-block;font-weight:900;color:var(--accent2);background:linear-gradient(90deg, color-mix(in oklab,var(--accent) 14%,transparent), color-mix(in oklab,var(--accent2) 10%,transparent));padding:7px 12px;border-radius:999px;font-size:13px}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.btn{position:relative;isolation:isolate;padding:12px 18px;border-radius:14px;font-weight:900;display:inline-flex;gap:10px;align-items:center;color:inherit;transform:translateZ(0);transition:transform .18s ease,box-shadow .18s ease}
+.btn:after{content:"";position:absolute;inset:0;border-radius:14px;background:radial-gradient(120% 140% at 10% 10%, color-mix(in oklab,var(--accent2) 18%,transparent), transparent), radial-gradient(120% 140% at 90% 90%, color-mix(in oklab,var(--accent) 18%,transparent), transparent);opacity:0;z-index:-1;transition:opacity .2s}
+.btn:hover:after{opacity:1}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#8b5cf6);color:#fff;box-shadow:0 18px 46px rgba(124,58,237,.25)}
+.btn.ghost{border:2px solid var(--line)}
+.btn:hover{transform:translateY(-4px)}
+.ripple{position:absolute;border-radius:999px;transform:translate(-50%,-50%);pointer-events:none;opacity:.65;animation:ripple .6s ease-out forwards;mix-blend-mode:overlay}
+@keyframes ripple{to{opacity:0;transform:translate(-50%,-50%) scale(12)}}
+section{padding:72px 22px}
+.section-title{text-align:center;font-weight:900;font-size:30px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1100px;margin:18px auto 0}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.title{font-size:44px}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.title{font-size:32px}}
+.card{background:color-mix(in oklab,var(--card) 84%,transparent);backdrop-filter:blur(var(--blur));border-radius:var(--radius);padding:22px;border:1px solid color-mix(in oklab,var(--accent) 14%,var(--line));box-shadow:var(--shadow);transform:perspective(900px) translateY(18px) rotateX(5deg) scale(.98);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .7s}
+.card.show{transform:perspective(900px) rotateX(0) translateY(0) scale(1);opacity:1}
+.card .icon{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;margin-bottom:10px;background:linear-gradient(135deg,color-mix(in oklab,var(--accent) 30%,transparent),color-mix(in oklab,var(--accent2) 24%,transparent));font-size:28px}
+.card h3{margin:6px 0 6px}
+.card p{color:var(--muted);margin:0}
+.card:hover{transform:perspective(900px) translateY(-10px) rotateX(2deg) scale(1.02)}
+.features .chips{display:flex;flex-wrap:wrap;justify-content:center;margin-top:10px;gap:10px}
+.features .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in oklab,var(--card) 70%,transparent);font-weight:800}
+.services .card{position:relative}
+.services .card:after{content:"";position:absolute;inset:-1px;border-radius:var(--radius);padding:1px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.kontakt .socials{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:14px}
+.social{display:inline-flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;color:#fff;font-weight:900;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.social:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 18px 36px rgba(0,0,0,.35)}
+.s-discord{background:#5865F2}
+.s-mail{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+footer{padding:26px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+.loader{position:fixed;inset:0;display:grid;place-items:center;z-index:9999;background:radial-gradient(1200px 700px at 50% 30%, color-mix(in oklab,var(--accent) 18%,transparent), transparent 60%), radial-gradient(1200px 700px at 10% 90%, color-mix(in oklab,var(--accent2) 18%,transparent), transparent 60%), #000;transition:opacity .6s ease,visibility .6s ease}
+.loader .logo{font-size:40px;font-weight:900;color:#fff;letter-spacing:.5px;text-shadow:0 0 22px rgba(124,58,237,.6)}
+.loader .spinner{margin-top:14px;width:70px;height:70px;border-radius:999px;border:5px solid rgba(255,255,255,.15);border-top-color:#8b5cf6;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.particles{position:absolute;inset:0;z-index:-1}
+.cursor{position:fixed;left:0;top:0;width:28px;height:28px;pointer-events:none;transform:translate(-50%,-50%);z-index:10000;mix-blend-mode:exclusion}
+.cursor .dot{width:28px;height:28px;border-radius:999px;background:radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.2));filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.6);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:70}
+.modal.open{display:flex}
+.modal-card{width:min(92vw,460px);background:color-mix(in oklab,var(--card) 88%,transparent);border:1px solid color-mix(in oklab,var(--accent) 14%,var(--line));border-radius:20px;box-shadow:var(--shadow);padding:22px;text-align:center;animation:pop .28s ease}
+.modal-actions{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.copy{border:none;border-radius:12px;padding:10px 14px;font-weight:900;background:linear-gradient(90deg,var(--accent2),var(--accent));color:#fff;cursor:pointer}
+.close{border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:900;background:transparent;color:var(--text);cursor:pointer}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.fadeUp{opacity:0;transform:translateY(12px)}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div><div class="logo">OxionCode</div><div class="spinner"></div></div></div>
+<header>
+  <a class="brand" href="#home" aria-label="OxionCode">
+    <svg viewBox="0 0 220 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><text x="0" y="28" fill="url(#g)" font-size="28" font-weight="900" font-family="Inter">OxionCode</text></svg>
+  </a>
+  <nav class="nav">
+    <a href="#home" class="active">Strona główna</a>
+    <a href="#features">Co nas wyróżnia</a>
+    <a href="#services">Usługi</a>
+    <a href="#contact">Kontakt</a>
+    <button class="theme" id="theme">🌓 Motyw</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <canvas class="particles" id="particles"></canvas>
+    <div class="inner">
+      <div class="kicker">✨ Odkryj</div>
+      <div class="title"><strong>Odkryj swoją przyszłość</strong></div>
+      <div class="subtitle">Twój pomysł, nasze wykonanie. Budujemy szybkie strony, boty i serwery, które robią wrażenie.</div>
+      <div class="cta">
+        <a class="btn primary act" href="#services">🚀 Odkryj nasze możliwości</a>
+        <a class="btn ghost act" href="#contact">💬 Skontaktuj się</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="section-title">Co nas wyróżnia</div>
+    <div class="grid">
+      <div class="card fadeUp" data-reveal>
+        <div class="icon">🛡️</div>
+        <h3>Bezpieczeństwo</h3>
+        <p>Anty-DDoS, twarde nagłówki, ochrona API i kod autorski z prawami. Jeśli ktoś to kradnie — masz podstawę do zgłoszenia.</p>
+      </div>
+      <div class="card fadeUp" data-reveal>
+        <div class="icon">⚡</div>
+        <h3>Wydajność</h3>
+        <p>Optymilizacja kodu Ladny kod Działa wszystko , Strony laduja sie bardzo szybko.</p>
+      </div>
+      <div class="card fadeUp" data-reveal>
+        <div class="icon">💻</div>
+        <h3>Jakość kodu</h3>
+        <p>Czysta architektura, moduły i testy. Kod łatwy w utrzymaniu i rozwoju — zero fuszerki.</p>
+      </div>
+    </div>
+    <div class="features chips">
+      <span class="chip">🚀 Szybkie Wykonanie</span>
+      <span class="chip">🤝 Łatwa komunikacja</span>
+      <span class="chip">📈 Dobry produkt</span>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="section-title">Usługi</div>
+    <div class="grid">
+      <div class="card fadeUp" data-reveal>
+        <div class="icon">🤖</div>
+        <h3>Boty Discord</h3>
+        <p>Moderacja, muzyka, integracje i autorskie komendy pod Twój serwer.</p>
+      </div>
+      <div class="card fadeUp" data-reveal>
+        <div class="icon">🌐</div>
+        <h3>Strony internetowe</h3>
+        <p>Landing page, Design nowej generacji , Szybka prędkość I Wszystko to co pragniesz.</p>
+      </div>
+      <div class="card fadeUp" data-reveal>
+        <div class="icon">🖥️</div>
+        <h3>Serwery Discord</h3>
+        <p>Projekt, role, automatyzacje, anty-mod i bezpieczeństwo. Stawiamy serwer, który rośnie z Twoją społecznością.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="kontakt" id="contact">
+    <div class="section-title"><strong>Porozmawiajmy</strong></div>
+    <p style="text-align:center;max-width:760px;margin:0 auto;color:var(--muted)">Skontaktuj się z nami, aby omówić Twój projekt lub zadać pytanie — jesteśmy tutaj, aby pomóc.</p>
+    <div class="socials">
+      <a class="social s-discord act" href="https://discord.gg/6fefkra" target="_blank" rel="noopener">💬 Discord • dołącz</a>
+      <button class="social s-mail act" id="gmailOpen">📧 Gmail • napisz</button>
+    </div>
+  </section>
+</main>
+
+<footer>OxionCode © <span id="y"></span> — Wszelkie prawa zastrzeżone • Strona by pxpxxpp</footer>
+
+<div class="cursor" id="cursor"><div class="dot"></div></div>
+
+<div class="modal" id="gmailModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <h3 style="margin:0 0 6px 0;font-size:22px">📧 Napisz do nas</h3>
+    <p style="margin:0;color:var(--muted)">Jeśli chcesz zamówić stronę lub coś innego, napisz na tego gmaila:</p>
+    <div style="font-weight:900;font-size:18px;margin-top:10px">oxiondevs@gmail.com</div>
+    <div class="modal-actions">
+      <a href="mailto:oxiondevs@gmail.com" class="copy" style="text-align:center;display:inline-flex;align-items:center;gap:8px">✉️ Otwórz e-mail</a>
+      <button class="copy" id="copyMail">📋 Kopiuj adres</button>
+      <button class="close" id="closeMail">Zamknij</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const y=document.getElementById('y');y.textContent=new Date().getFullYear()
+const loader=document.getElementById('loader');window.addEventListener('load',()=>{setTimeout(()=>{loader.style.opacity='0';loader.style.visibility='hidden'},900)})
+const root=document.documentElement;const saved=localStorage.getItem('theme');if(saved){root.setAttribute('data-theme',saved)}
+const themeBtn=document.getElementById('theme');themeBtn.addEventListener('click',()=>{const t=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',t);localStorage.setItem('theme',t)})
+const nav=[...document.querySelectorAll('nav a')];const secs=[...document.querySelectorAll('main section')];function onScroll(){const mid=scrollY+innerHeight/3;for(const s of secs){const t=s.offsetTop,b=t+s.offsetHeight;if(mid>=t&&mid<b){nav.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+s.id))}}}addEventListener('scroll',onScroll);onScroll()
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.18});document.querySelectorAll('[data-reveal],.card').forEach(el=>io.observe(el))
+document.querySelectorAll('.act').forEach(btn=>{btn.addEventListener('click',e=>{const r=document.createElement('span');const d=Math.max(btn.clientWidth,btn.clientHeight);r.className='ripple';r.style.width=r.style.height=d+'px';const rect=btn.getBoundingClientRect();r.style.left=(e.clientX-rect.left)+'px';r.style.top=(e.clientY-rect.top)+'px';r.style.background='radial-gradient(circle, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 60%)';btn.appendChild(r);setTimeout(()=>r.remove(),600)})})
+const cur=document.getElementById('cursor');let mx=0,my=0,tx=0,ty=0;function loop(){tx+=(mx-tx)*.18;ty+=(my-ty)*.18;cur.style.transform=`translate(${tx}px,${ty}px)`;requestAnimationFrame(loop)}window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});window.addEventListener('mousedown',()=>cur.style.boxShadow=varCSS('--ring'));window.addEventListener('mouseup',()=>cur.style.boxShadow='none');function varCSS(n){return getComputedStyle(document.body).getPropertyValue(n)};requestAnimationFrame(loop)
+const modal=document.getElementById('gmailModal');const open=document.getElementById('gmailOpen');const close=document.getElementById('closeMail');const copy=document.getElementById('copyMail');open.addEventListener('click',()=>{modal.classList.add('open')});close.addEventListener('click',()=>{modal.classList.remove('open')});modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('oxiondevs@gmail.com');copy.textContent='✔ Skopiowano';setTimeout(()=>copy.textContent='📋 Kopiuj adres',1800)}catch(_){copy.textContent='⛔ Błąd';setTimeout(()=>copy.textContent='📋 Kopiuj adres',1800)}})
+const p=document.getElementById('particles');const ctx=p.getContext('2d');let W=0,H=0,PS=[];function R(){W=p.width=innerWidth;H=p.height=innerHeight;const n=Math.min(140,Math.floor(W*H/14000));PS=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,r:Math.random()*2+0.7}))}function D(){ctx.clearRect(0,0,W,H);const light=root.getAttribute('data-theme')==='light';const col=light?'rgba(79,70,229,.35)':'rgba(6,182,212,.45)';const link=light?'rgba(79,70,229,.10)':'rgba(124,58,237,.12)';for(const a of PS){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fillStyle=col;ctx.fill()}for(let i=0;i<PS.length;i++){for(let j=i+1;j<PS.length;j++){const dx=PS[i].x-PS[j].x,dy=PS[i].y-PS[j].y,d=dx*dx+dy*dy;if(d<130*130){ctx.strokeStyle=link;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(PS[i].x,PS[i].y);ctx.lineTo(PS[j].x,PS[j].y);ctx.stroke()}}}requestAnimationFrame(D)}addEventListener('resize',R);R();D()
+</script>
+</body>
+</html>
